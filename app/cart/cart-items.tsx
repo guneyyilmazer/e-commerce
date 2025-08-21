@@ -1,6 +1,7 @@
 "use client"
 import React, { useEffect, useState } from "react"
 import type { Product } from "../types/product"
+import Image from "next/image"
 
 type CartItem = Product
 
@@ -17,7 +18,7 @@ export default function CartItems() {
     }
   }, [])
 
-  const handleRemove = (id: number) => {
+  const handleRemove = () => {
     setCartItem(undefined)
     localStorage.removeItem("selectedProduct")
   }
@@ -38,17 +39,19 @@ export default function CartItems() {
             key={cartItem.id}
             className="flex items-center border-b last:border-b-0 py-4"
           >
-            <img
+            <Image
               src={cartItem.image}
               alt={cartItem.title}
               className="w-20 h-20 object-contain rounded bg-gray-100 mr-6"
+              width={80}
+              height={80}
             />
             <div className="text-right">
             
              
               <button
                 className="mt-2 text-red-500 text-xs underline"
-                onClick={() => handleRemove(cartItem.id)}
+                onClick={() => handleRemove()}
               >
                 Remove
               </button>

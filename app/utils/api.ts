@@ -1,3 +1,5 @@
+import { Product } from "../types/product"
+
 export async function fetchProducts() {
     console.log("fetching products")
   try {
@@ -27,7 +29,7 @@ export async function fetchProduct(id: number) {
   }
 }
 
-export async function createProduct(product: any) {
+export async function createProduct(product: Product) {
   try {
     const response = await fetch(`${process.env.API_URL}/products`, {
       method: 'POST',
@@ -47,7 +49,7 @@ export async function createProduct(product: any) {
   }
 }
 
-export async function updateProduct(id: number, product: any) {
+export async function updateProduct(id: number, product: Product) {
   try {
     const response = await fetch(`${process.env.API_URL}/products/${id}`, {
       method: 'PUT',
